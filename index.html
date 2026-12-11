@@ -30,12 +30,10 @@ button{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--uv-lt);outline-offset:4px;border-radius:6px}
 ::selection{background:rgba(139,92,246,.5)}
 
-/* the night behind everything: the same sky as the studio's page */
+/* the night behind the preview */
 #sky,#met{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #sky{z-index:0}
 #met{z-index:1}
-.no-gl #sky{display:none}
-.no-gl body{background:var(--ink) radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 71% 9%,#DCD6FF,transparent),radial-gradient(1.4px 1.4px at 38% 64%,#fff,transparent),radial-gradient(1px 1px at 86% 47%,#fff,transparent),radial-gradient(1px 1px at 23% 86%,#DCD6FF,transparent),radial-gradient(1.2px 1.2px at 57% 31%,#fff,transparent),radial-gradient(1px 1px at 94% 82%,#fff,transparent),radial-gradient(1px 1px at 5% 52%,#fff,transparent);background-size:auto,310px 290px,270px 330px,350px 310px,290px 270px,330px 350px,250px 290px,370px 330px,310px 250px}
 
 .shell{position:relative;z-index:2;min-height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:max(22px,env(safe-area-inset-top)) max(var(--pad),env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left))}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;min-height:44px}
@@ -47,15 +45,17 @@ button{-webkit-tap-highlight-color:transparent}
 .foot{color:var(--ash);font-size:.82rem}
 
 /* the door, as on the studio's page */
-.gate{align-self:center;width:min(100%,460px);display:grid;row-gap:.5rem;padding-block:28px;transition:opacity .9s var(--ease),transform 1.1s var(--ease),filter .9s}
+.gate{--control-height:44px;align-self:center;width:min(100%,460px);padding-block:28px;transition:opacity .9s var(--ease),transform 1.1s var(--ease),filter .9s}
 .gate.out{opacity:0;transform:scale(1.06);filter:blur(6px);pointer-events:none}
 .gate p{color:var(--ash);font-size:clamp(1rem,4.2vw,1.0625rem);line-height:1.4}
-.gate h1{font-size:clamp(.76rem,3.3vw,.95rem);line-height:1.25;letter-spacing:.22em}
+.gate h1{margin-bottom:.375rem;font-size:clamp(.76rem,3.3vw,.95rem);line-height:1.25;letter-spacing:.18em}
+.gate-copy{margin-bottom:.75rem}
 .gate-f{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.75rem;align-items:center}
-.gate-f input{min-width:0;height:40px;padding:0 13px;border:1px solid rgba(139,92,246,.8);border-radius:999px;background:rgba(12,10,19,.6);box-shadow:0 0 0 3px rgba(139,92,246,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:600 1rem/1.25 var(--f-body);letter-spacing:.04em;text-transform:uppercase;transition:border-color .3s,box-shadow .3s}   /* 16px, so a phone does not zoom in when the field is tapped */
+.gate-f input{min-width:0;height:var(--control-height);padding:0 15px;border:1px solid rgba(139,92,246,.8);border-radius:999px;background:rgba(12,10,19,.6);box-shadow:0 0 0 3px rgba(139,92,246,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:600 1rem/1.25 var(--f-body);letter-spacing:.04em;text-transform:uppercase;transition:border-color .3s,box-shadow .3s}   /* 16px, so a phone does not zoom in when the field is tapped */
 .gate-f input::placeholder{letter-spacing:normal;text-transform:none;font-weight:400;color:var(--ash)}
 .gate-f input:focus{outline:0;border-color:var(--uv-lt);box-shadow:0 0 0 4px rgba(139,92,246,.28)}
-.gate .note{min-height:1.6em;font-size:.92rem;color:var(--uv-lt)}
+.gate .note{font-size:.92rem;color:var(--uv-lt)}
+.gate .note:not(:empty){margin-top:.5rem}
 .gate.bad .gate-f input{border-color:#F27D7D;animation:shake .4s}
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 
@@ -72,7 +72,7 @@ button{-webkit-tap-highlight-color:transparent}
 .lq:active,.lq.dn{transform:scale(1.05,.92);transition-duration:.12s}
 .lq[disabled]{cursor:progress}
 /* the sky button: a glass globe of night. The picture inside is drawn by the script; this is the glass and the light it throws */
-.lq[data-lq="sky"]{--fl:0;--h:36px;min-width:110px;padding:0 16px;background:#04030A;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:.8rem;line-height:1.25;letter-spacing:.06em;
+.lq[data-lq="sky"]{--fl:0;--h:var(--control-height);min-width:110px;padding:0 16px;background:#04030A;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:.875rem;line-height:1.25;letter-spacing:.025em;
   box-shadow:0 1px 0 rgba(255,255,255,.07),0 2px 5px rgba(0,0,0,.7),0 12px 30px -12px rgba(139,92,246,calc(.6 + var(--fl)*.4)),0 0 calc(16px + var(--fl)*26px) -5px rgba(183,156,255,calc(.22 + var(--fl)*.6))}
 .lq[data-lq="sky"]::after{box-shadow:inset 0 7px 9px -8px rgba(255,255,255,.3),inset 0 -10px 13px -10px rgba(139,92,246,.6),inset 0 0 9px rgba(3,2,6,.55)}
 .lq[data-lq="sky"] .lq-t{text-shadow:0 1px 3px rgba(2,1,6,.95),0 0 14px rgba(2,1,6,.75)}
@@ -222,7 +222,7 @@ button{-webkit-tap-highlight-color:transparent}
 
   <main class="gate" id="gate">
     <h1>Private preview.</h1>
-    <p>Enter the passcode you were sent.</p>
+    <p class="gate-copy">Enter the passcode you were sent.</p>
     <form class="gate-f" id="form" autocomplete="off">
       <input id="code" name="code" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Passcode" placeholder="Passcode" required>
       <button class="lq" data-lq="sky" type="submit" id="go"><span class="lq-t">Come in</span></button>
@@ -296,35 +296,136 @@ function moonNow(d = new Date()) {
   return { e, ill, age, name, sun: [sx * Math.cos(tilt), sx * Math.sin(tilt), sz] };
 }
 
-/* ---------- the sky: stars that twinkle, a faint river of light, and the moon in its real phase ---------- */
+/* Stars are scattered continuously across the sky. Each has its own depth and twinkle. */
+const starTints = [[.82, .88, 1], [1, .98, .92], [1, .84, .68], [.82, .77, 1], [.91, .95, 1]];
+function scatterStars(count) {
+  const stars = new Float32Array(count * 10);
+  for (let i = 0; i < count; i++) {
+    const glow = Math.pow(Math.random(), 5);
+    const tint = starTints[Math.floor(Math.random() * starTints.length)];
+    stars.set([rnd(-1, 1), rnd(-1, 1), .29 + .54 * glow + rnd(0, .18),
+      .14 + .67 * glow + rnd(0, .15), rnd(0, 6.283), rnd(.45, 1.65), ...tint, rnd(.25, 1)], i * 10);
+  }
+  return stars;
+}
+
+/* Bake the cloud texture once. The broad folds and the dust have different scales. */
+function nebulaTexture() {
+  const canvas = D.createElement('canvas');
+  canvas.width = 384; canvas.height = 256;
+  const c = canvas.getContext('2d'), image = c.createImageData(canvas.width, canvas.height);
+  const grid = Float32Array.from({ length: 64 * 64 }, () => Math.random());
+  const at = (x, y) => grid[(y & 63) * 64 + (x & 63)];
+  const noise = (x, y) => {
+    const i = Math.floor(x), j = Math.floor(y);
+    const u = x - i, v = y - j;
+    const a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v);
+    return lerp(lerp(at(i, j), at(i + 1, j), a), lerp(at(i, j + 1), at(i + 1, j + 1), a), b);
+  };
+  for (let j = 0; j < canvas.height; j++) {
+    for (let i = 0; i < canvas.width; i++) {
+      const x = i / canvas.width, y = j / canvas.height;
+      const warp = noise(x * 3 + 9, y * 3 + 21) - .5;
+      const u = x + warp * .19, v = y + warp * .27;
+      const folds = .56 * noise(u * 6, v * 5) + .29 * noise(u * 13, v * 11) + .15 * noise(u * 29, v * 24);
+      const ridge = y - (.74 - .56 * x + .1 * Math.sin(x * 6.4) + .22 * warp);
+      const plume = Math.exp(-ridge * ridge * 35 - (x - .62) ** 2 * 5);
+      const veil = Math.exp(-16 * (ridge + .2) ** 2 - (x - .57) ** 2 * 7);
+      const violet = plume * Math.pow(folds, 1.7);
+      const indigo = veil * Math.pow(noise(u * 7 + 27, v * 6), 1.8);
+      const dust = plume * Math.pow(clamp((folds - .38) * 1.8), 2) * .55;
+      const p = (j * canvas.width + i) * 4;
+      image.data[p] = 42 * violet + 7 * indigo + 20 * dust;
+      image.data[p + 1] = 16 * violet + 13 * indigo + 11 * dust;
+      image.data[p + 2] = 59 * violet + 30 * indigo + 16 * dust;
+      image.data[p + 3] = 255;
+    }
+  }
+  c.putImageData(image, 0, 0);
+  return canvas;
+}
+
+function skyMotion(now) {
+  const t = calm ? 0 : now;
+  return {
+    t,
+    x: t * .00135 + .005 * Math.sin(t * .15),
+    y: t * .0006 + .004 * Math.sin(t * .12),
+    cloudX: .046 * Math.sin(t * .028),
+    cloudY: .038 * Math.sin(t * .022)
+  };
+}
+
+function sky2d(cv, sky, haze, stars) {
+  const layer = Layer(cv), { c } = layer;
+  const wrap = value => value - 2 * Math.floor((value + 1) / 2);
+  sky.fit = layer.fit;
+  sky.draw = now => {
+    const { w, h } = layer;
+    const { t, x, y, cloudX, cloudY } = skyMotion(now);
+    c.fillStyle = '#030206'; c.fillRect(0, 0, w, h);
+    c.globalCompositeOperation = 'lighter';
+    c.globalAlpha = sky.fade;
+    c.drawImage(haze, (-.058 - cloudX) * w, (-.058 + cloudY) * h, w * 1.116, h * 1.116);
+    for (let i = 0; i < stars.length; i += 10) {
+      const depth = stars[i + 9];
+      const px = (wrap(stars[i] + x * depth) + 1) * .5;
+      const py = (1 - wrap(stars[i + 1] + y * depth)) * .5;
+      const phase = t * stars[i + 5] + stars[i + 4];
+      const twinkle = .8 + .14 * Math.sin(phase) + .06 * Math.sin(phase * 2.37 + stars[i + 4]);
+      const edge = clamp(Math.min(px, 1 - px, py, 1 - py) * 70);
+      c.globalAlpha = stars[i + 3] * twinkle * sky.fade * edge;
+      c.fillStyle = `rgb(${stars[i + 6] * 255}, ${stars[i + 7] * 255}, ${stars[i + 8] * 255})`;
+      c.beginPath(); c.arc(px * w, py * h, stars[i + 2], 0, 6.283); c.fill();
+    }
+    c.globalAlpha = 1;
+    c.globalCompositeOperation = 'source-over';
+  };
+  return sky;
+}
+
+/* The sky and the moon in its current phase. */
 function Sky(cv) {
-  const S = { fade: 1, moon: 1, mx: .7, my: .2, scroll: 0, ok: false };
+  const S = { fade: 1, moon: 1, mx: .7, my: .2 };
+  const haze = nebulaTexture();
+  const stars = scatterStars(Math.round(clamp(V.w * V.h / 1400, 290, 1850)));
   const gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false });
-  if (!gl) { root.classList.add('no-gl'); return S; }
-  S.ok = true;
-  const R = 1.25, M = moonNow();
+  if (!gl) return sky2d(cv, S, haze, stars);
+  const M = moonNow();
   const starP = program(gl, `
-    attribute vec2 aPos; attribute vec4 aData; attribute vec3 aTint;
-    uniform vec2 uScale, uShift; uniform float uTime, uDpr, uFade;
+    attribute vec2 aPos; attribute vec4 aData; attribute vec4 aTintDepth;
+    uniform vec2 uSize, uShift; uniform float uTime, uDpr, uFade;
+    varying highp vec2 vCenter;
+    varying float vRadius;
     varying vec3 vCol;
     void main(){
-      vec2 p = mod(aPos + uShift + ${R.toFixed(2)}, ${(2 * R).toFixed(2)}) - ${R.toFixed(2)};
-      gl_Position = vec4(p * uScale, 0.0, 1.0);
-      float tw = sin(uTime * aData.w + aData.z);
-      float sc = sin(uTime * aData.w * 3.7 + aData.z * 5.1);
-      float b = aData.y * (0.8 + 0.2 * tw + 0.16 * sc * step(0.55, aData.y));
-      vCol = aTint * b * uFade;
-      gl_PointSize = max(1.0, aData.x * uDpr * (0.92 + 0.12 * tw));
+      vec2 p = mod(aPos + uShift * aTintDepth.w + 1.0, 2.0) - 1.0;
+      gl_Position = vec4(p, 0.0, 1.0);
+      float phase = uTime * aData.w + aData.z;
+      float twinkle = 0.80 + 0.14 * sin(phase) + 0.06 * sin(phase * 2.37 + aData.z);
+      float edge = smoothstep(0.0, 0.028, 1.0 - max(abs(p.x), abs(p.y)));
+      vCol = aTintDepth.rgb * aData.y * twinkle * edge * uFade;
+      vRadius = max(0.44, aData.x * uDpr);
+      vCenter = (p * 0.5 + 0.5) * uSize;
+      gl_PointSize = ceil(8.0 * vRadius) + 2.0;
     }`, `
-    precision mediump float; varying vec3 vCol;
-    void main(){ vec2 d = gl_PointCoord - 0.5; float r2 = dot(d, d) * 4.0; float a = exp(-r2 * 5.5) + 0.2 * exp(-r2 * 1.5); gl_FragColor = vec4(vCol * a, 1.0); }`);
-  const starU = uni(gl, starP, ['uScale', 'uShift', 'uTime', 'uDpr', 'uFade']);
+    precision highp float;
+    varying highp vec2 vCenter;
+    varying float vRadius;
+    varying vec3 vCol;
+    void main(){
+      vec2 d = (gl_FragCoord.xy - vCenter) / vRadius;
+      float r2 = dot(d, d);
+      float light = exp(-1.1 * r2) + 0.10 * exp(-0.25 * r2);
+      gl_FragColor = vec4(vCol * light, 1.0);
+    }`);
+  const starU = uni(gl, starP, ['uSize', 'uShift', 'uTime', 'uDpr', 'uFade']);
   const hazeP = program(gl, `
-    attribute vec2 aQ; uniform vec2 uScale, uShift; varying vec2 vUv;
-    void main(){ gl_Position = vec4(aQ, 0.0, 1.0); vUv = (aQ / uScale - uShift) / ${(2 * R).toFixed(2)} + 0.5; }`, `
+    attribute vec2 aQ; uniform vec2 uShift; varying vec2 vUv;
+    void main(){ gl_Position = vec4(aQ, 0.0, 1.0); vUv = aQ * vec2(0.448, -0.448) + 0.5 + uShift; }`, `
     precision mediump float; varying vec2 vUv; uniform sampler2D uTex; uniform float uFade;
-    void main(){ float d = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5; gl_FragColor = vec4(texture2D(uTex, vUv).rgb * uFade * 0.24 + d / 255.0, 1.0); }`);
-  const hazeU = uni(gl, hazeP, ['uScale', 'uShift', 'uTex', 'uFade']);
+    void main(){ gl_FragColor = vec4(texture2D(uTex, vUv).rgb * uFade, 1.0); }`);
+  const hazeU = uni(gl, hazeP, ['uShift', 'uTex', 'uFade']);
   const moonP = program(gl, `
     attribute vec2 aQ; uniform vec2 uC, uHalf; varying vec2 vQ;
     void main(){ vQ = aQ; gl_Position = vec4(uC + aQ * uHalf, 0.0, 1.0); }`, `
@@ -349,42 +450,13 @@ function Sky(cv) {
     }`);
   const moonU = uni(gl, moonP, ['uC', 'uHalf', 'uTex', 'uSun', 'uA', 'uIll']);
 
-  /* stars: a scatter, plus a denser band running corner to corner */
-  let n = 0;
   const buf = gl.createBuffer(), quad = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, stars, gl.STATIC_DRAW);
   gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  const maxPt = gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE)[1] || 32;
-  function seed() {
-    n = Math.round(clamp(V.w * V.h / 240, 2800, 8200));
-    const a = new Float32Array(n * 9), tints = [[.86, .9, 1], [1, 1, 1], [1, .92, .78], [.8, .76, 1], [.92, .96, 1]];
-    for (let i = 0; i < n; i++) {
-      let x, y, size, bright;
-      const band = i < n * .34, m = Math.random();
-      if (band) { const t = rnd(-R, R), off = (Math.random() + Math.random() + Math.random() - 1.5) * .22; x = t + off * .7; y = t - off * .7; size = rnd(.85, 1.6); bright = rnd(.16, .56); }   /* slope 1, so the band meets itself when the field wraps */
-      else { x = rnd(-R, R); y = rnd(-R, R); size = 1.05 + Math.pow(m, 7) * 3.6 + Math.random() * .7; bright = .26 + Math.pow(m, 2.1) * .74; }
-      const tn = tints[(Math.random() * tints.length) | 0];
-      a.set([x, y, Math.min(size, maxPt), bright, rnd(0, 6.283), rnd(.5, 2.6), tn[0], tn[1], tn[2]], i * 9);
-    }
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, a, gl.STATIC_DRAW);
-  }
-  /* the haze behind the band, painted once and tiled */
-  const HZ = 512, hz = D.createElement('canvas'); hz.width = hz.height = HZ;
-  (() => {
-    const c = hz.getContext('2d'); c.fillStyle = '#000'; c.fillRect(0, 0, HZ, HZ); c.globalCompositeOperation = 'lighter';
-    const cols = ['118,88,224', '64,86,196', '186,150,128', '90,60,190'];
-    for (let i = 0; i < 150; i++) {
-      const t = Math.random() * HZ, off = (Math.random() + Math.random() + Math.random() - 1.5) * 70, r = rnd(30, 96), al = rnd(.07, .2);
-      const x0 = t + off * .7, y0 = t - off * .7;
-      for (const ox of [-HZ, 0, HZ]) for (const oy of [-HZ, 0, HZ]) {
-        const x = x0 + ox, y = y0 + oy; if (x < -r || x > HZ + r || y < -r || y > HZ + r) continue;
-        const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${cols[i % 4]},${al})`); g.addColorStop(1, 'rgba(0,0,0,0)');
-        c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r);
-      }
-    }
-  })();
   const hzTex = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, hzTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, hz);
+  gl.bindTexture(gl.TEXTURE_2D, hzTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, haze);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   const moonTex = gl.createTexture(); let moonReady = false;
   const im = new Image(); im.onload = () => {
     gl.bindTexture(gl.TEXTURE_2D, moonTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D);
@@ -392,28 +464,26 @@ function Sky(cv) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); moonReady = true;
   }; im.src = 'media/moon.jpg';
 
-  let seededW = 0;
-  function fit() { cv.width = Math.round(V.w * V.dpr); cv.height = Math.round(V.h * V.dpr); gl.viewport(0, 0, cv.width, cv.height); if (Math.abs(V.w - seededW) > 2) { seededW = V.w; seed(); } }
+  function fit() { cv.width = Math.round(V.w * V.dpr); cv.height = Math.round(V.h * V.dpr); gl.viewport(0, 0, cv.width, cv.height); }
   S.fit = fit; fit();
   S.moonR = () => clamp(Math.min(V.w, V.h) * .085, 30, 64);
   S.draw = now => {
-    const t = calm ? 12 : now, m = Math.max(V.w, V.h), sx = m / V.w, sy = m / V.h;
-    const shx = t * .0036 + S.scroll * .00005, shy = t * .0011 + S.scroll * .00021;
+    const { t, x, y, cloudX, cloudY } = skyMotion(now);
     gl.clearColor(.0118, .0078, .0235, 1); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
     /* haze */
     gl.useProgram(hazeP); gl.bindBuffer(gl.ARRAY_BUFFER, quad);
     let l = gl.getAttribLocation(hazeP, 'aQ'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
-    gl.uniform2f(hazeU.uScale, sx, sy); gl.uniform2f(hazeU.uShift, shx, shy); gl.uniform1f(hazeU.uFade, S.fade * .9);
+    gl.uniform2f(hazeU.uShift, cloudX, -cloudY); gl.uniform1f(hazeU.uFade, S.fade);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, hzTex); gl.uniform1i(hazeU.uTex, 0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.disableVertexAttribArray(l);
     /* stars */
     gl.useProgram(starP); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    const aP = gl.getAttribLocation(starP, 'aPos'), aD = gl.getAttribLocation(starP, 'aData'), aT = gl.getAttribLocation(starP, 'aTint');
+    const aP = gl.getAttribLocation(starP, 'aPos'), aD = gl.getAttribLocation(starP, 'aData'), aT = gl.getAttribLocation(starP, 'aTintDepth');
     gl.enableVertexAttribArray(aP); gl.enableVertexAttribArray(aD); gl.enableVertexAttribArray(aT);
-    gl.vertexAttribPointer(aP, 2, gl.FLOAT, false, 36, 0); gl.vertexAttribPointer(aD, 4, gl.FLOAT, false, 36, 8); gl.vertexAttribPointer(aT, 3, gl.FLOAT, false, 36, 24);
-    gl.uniform2f(starU.uScale, sx, sy); gl.uniform2f(starU.uShift, shx, shy); gl.uniform1f(starU.uTime, t); gl.uniform1f(starU.uDpr, V.dpr); gl.uniform1f(starU.uFade, S.fade);
-    gl.drawArrays(gl.POINTS, 0, n);
+    gl.vertexAttribPointer(aP, 2, gl.FLOAT, false, 40, 0); gl.vertexAttribPointer(aD, 4, gl.FLOAT, false, 40, 8); gl.vertexAttribPointer(aT, 4, gl.FLOAT, false, 40, 24);
+    gl.uniform2f(starU.uSize, cv.width, cv.height); gl.uniform2f(starU.uShift, x, y); gl.uniform1f(starU.uTime, t); gl.uniform1f(starU.uDpr, V.dpr); gl.uniform1f(starU.uFade, S.fade);
+    gl.drawArrays(gl.POINTS, 0, stars.length / 10);
     gl.disableVertexAttribArray(aP); gl.disableVertexAttribArray(aD); gl.disableVertexAttribArray(aT);
     /* moon */
     if (moonReady && S.moon > .004) {
@@ -430,33 +500,63 @@ function Sky(cv) {
   return S;
 }
 
-/* ---------- shooting stars: thin, quick, and not too often ---------- */
-function Meteors(rate = 1) {
-  const list = []; let next = 0;
-  return (c, now, w, h, area) => {
+/* Sample fresh tracks over the viewport, favoring space away from the last few passes. */
+function Meteors() {
+  const recent = [];
+  let next = 0, meteor = null;
+  function fresh(now, w, h) {
+    const direction = Math.random() < .5 ? -1 : 1;
+    const angle = rnd(.17, 1.17);
+    const dx = direction * Math.cos(angle), dy = Math.sin(angle);
+    const length = Math.min(Math.max(w, h) * rnd(.17, .32), w * .6 / Math.abs(dx), h * .64 / dy);
+    const insetX = Math.abs(dx) * length / (2 * w) + .04, insetY = dy * length / (2 * h) + .06;
+    let midpoint, distance = -1;
+    for (let i = 0; i < 14; i++) {
+      const x = rnd(insetX, 1 - insetX), y = rnd(insetY, 1 - insetY);
+      const gap = recent.length ? Math.min(...recent.map(p => Math.hypot(x - p.x, y - p.y))) : 1;
+      if (gap > distance) { midpoint = { x, y }; distance = gap; }
+      if (gap > .21) break;
+    }
+    recent.push(midpoint);
+    if (recent.length > 5) recent.shift();
+    return {
+      x: midpoint.x * w - dx * length / 2, y: midpoint.y * h - dy * length / 2,
+      dx, dy, length, t0: now, duration: rnd(.48, .86), wake: rnd(.18, .32),
+      width: rnd(.48, .95), light: rnd(.53, .92), tint: Math.random() < .23 ? '255,221,188' : '199,218,255'
+    };
+  }
+  return (c, now, w, h) => {
     if (calm) return;
-    if (!next) next = now + rnd(.8, 2.4);
-    if (now > next) {
-      next = now + rnd(2.8, 7.2) / rate;
-      const k = Math.random() < .14 ? 2 : 1;
-      for (let i = 0; i < k; i++) {
-        const dir = Math.random() < .5 ? 1 : -1, a = rnd(.3, .82);
-        list.push({ x: lerp(area[0], area[2], Math.random()) * w, y: lerp(area[1], area[3], Math.random()) * h, dx: Math.cos(a) * dir, dy: Math.sin(a), L: rnd(.15, .33) * Math.max(w, h), t0: now + i * rnd(.12, .5), dur: rnd(.5, .9), w: rnd(1, 1.8) });
-      }
+    if (!next) next = now + rnd(1.7, 4.4);
+    if (now >= next) {
+      meteor = fresh(now, w, h);
+      next = now + (Math.random() < .14 ? rnd(2.2, 4.2) : rnd(5.2, 13.8));
     }
-    for (let i = list.length - 1; i >= 0; i--) {
-      const m = list[i], p = (now - m.t0) / m.dur;
-      if (p < 0) continue;
-      if (p >= 1) { list.splice(i, 1); continue; }
-      const head = eo(p) * m.L, tail = Math.max(0, head - m.L * .42 * Math.sin(Math.PI * p) - 6), al = Math.pow(Math.sin(Math.PI * p), .7);
-      const hx = m.x + m.dx * head, hy = m.y + m.dy * head, tx = m.x + m.dx * tail, ty = m.y + m.dy * tail;
-      const g = c.createLinearGradient(tx, ty, hx, hy);
-      g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.7, `rgba(214,206,255,${.5 * al})`); g.addColorStop(1, `rgba(255,255,255,${al})`);
-      c.strokeStyle = g; c.lineWidth = m.w; c.lineCap = 'round'; c.beginPath(); c.moveTo(tx, ty); c.lineTo(hx, hy); c.stroke();
-      const r = 5 * m.w, hg = c.createRadialGradient(hx, hy, 0, hx, hy, r);
-      hg.addColorStop(0, `rgba(255,255,255,${.8 * al})`); hg.addColorStop(1, 'rgba(255,255,255,0)');
-      c.fillStyle = hg; c.fillRect(hx - r, hy - r, 2 * r, 2 * r);
-    }
+    if (!meteor) return;
+    const m = meteor, p = (now - m.t0) / m.duration;
+    if (p >= 1) { meteor = null; return; }
+    const head = m.length * p * (1.12 - .12 * p);
+    const tail = Math.max(0, head - m.length * m.wake * Math.min(1, p * 5));
+    if (head - tail < .2) return;
+    const alpha = m.light * clamp(p / .13) * Math.pow(1 - span(p, .58, 1), 1.5);
+    const hx = m.x + m.dx * head, hy = m.y + m.dy * head;
+    const tx = m.x + m.dx * tail, ty = m.y + m.dy * tail;
+    const g = c.createLinearGradient(tx, ty, hx, hy);
+    g.addColorStop(0, `rgba(${m.tint},0)`);
+    g.addColorStop(.42, `rgba(${m.tint},${alpha * .18})`);
+    g.addColorStop(.85, `rgba(${m.tint},${alpha * .63})`);
+    g.addColorStop(1, `rgba(255,249,243,${alpha})`);
+    c.fillStyle = g;
+    c.beginPath(); c.moveTo(tx, ty);
+    c.lineTo(hx - m.dy * m.width, hy + m.dx * m.width);
+    c.lineTo(hx + m.dy * m.width, hy - m.dx * m.width);
+    c.closePath(); c.fill();
+    const radius = 3 + m.width * 2;
+    const halo = c.createRadialGradient(hx, hy, 0, hx, hy, radius);
+    halo.addColorStop(0, `rgba(255,249,243,${alpha})`);
+    halo.addColorStop(.27, `rgba(${m.tint},${alpha * .32})`);
+    halo.addColorStop(1, `rgba(${m.tint},0)`);
+    c.fillStyle = halo; c.fillRect(hx - radius, hy - radius, radius * 2, radius * 2);
   };
 }
 
@@ -673,17 +773,18 @@ const pour = (r = D) => $$('.lq', r).forEach(el => (el.dataset.lq === 'sky' ? Sk
 ticks.add((now, dt) => liquids.forEach(l => l.draw(now, dt)));
 
 
-/* ---------- the door: the same night as the studio's page ---------- */
+/* ---------- the night behind the door and the preview chooser ---------- */
 let viewing = false;
 const sky = Sky($('#sky')); sky.mx = V.tall ? .72 : .665; sky.my = V.tall ? .2 : .165;
-const ml = Layer($('#met')), shoot = Meteors(1);
+const ml = Layer($('#met')), shoot = Meteors();
 ticks.add((now, dt) => {                             /* while a preview is open the night rests behind it */
   if (viewing) return;
-  if (sky.ok) { sky.scroll = window.scrollY; sky.moon += ((gate.hidden ? 0 : 1) - sky.moon) * Math.min(1, dt * 2.5); sky.draw(now); }   /* the moon keeps to the door; the previews get a clear sky */
-  ml.clear(); shoot(ml.c, now, ml.w, ml.h, [.04, .04, .96, .5]);
+  sky.moon += ((gate.hidden ? 0 : 1) - sky.moon) * Math.min(1, dt * 2.5);
+  sky.draw(now);
+  ml.clear(); shoot(ml.c, now, ml.w, ml.h);
 });
 let rz = 0;
-addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { size(); if (sky.ok) sky.fit(); ml.fit(); }, 140); });
+addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { size(); sky.fit(); ml.fit(); }, 140); });
 pour(); start();
 
 /* ---------- Tami's previews: sealed with the passcode, then the chooser and the viewer ---------- */
