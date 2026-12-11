@@ -1,0 +1,5 @@
+Private preview, Nightripper Studios
+
+Typefaces (open licences, files in /fonts): Nunito Sans, as the stand-in where Avenir Next is not installed, and Italiana. SIL Open Font License.
+The moon: a lunar surface map built from NASA imagery, taken from the three.js examples (media/moon.jpg). Its phase on screen is worked out from today's date.
+The sky in the button: Nightripper Studios.
