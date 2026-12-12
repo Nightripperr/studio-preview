@@ -1049,7 +1049,7 @@ function openSite(id, record = true) {
   } else if (target.origin === location.origin && target.pathname === '/tami-questions/') {
     target.searchParams.set('v', 'delivery-qa-v1');
   } else if (target.origin === location.origin && id === 'vital-works' && target.pathname.replace(/\/index\.html$/, '/') === '/vitalworks/') {
-    target.searchParams.set('v', 'studio-vw-v5');
+    target.searchParams.set('v', 'studio-vw-v6');
   }
   frame.setAttribute('src', target.href);
   loadTimer = setTimeout(ready, 9000);
