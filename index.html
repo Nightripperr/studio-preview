@@ -794,7 +794,7 @@ const SALT = 'hmn5p367iluYWsWpygFJ4w==', ITER = 310000, MAN = '7NpAGSjs6/CVOionG
 const gate = $('#gate'), pick = $('#pick'), viewer = $('#view'), frame = $('#frame'), shell = $('#shell');
 const field = $('#code'), enter = $('#go'), note = $('#note'), lock = $('#lock');
 const home = $('#home'), title = $('#viewer-title');
-const glassStyles = $('#studio-glass-style').textContent.replace(/\.lq(?![\w-])/g, ':is(#begin,#back,#rev,#next).lq');
+const glassStyles = $('#studio-glass-style').textContent.replace(/\.lq(?![\w-])/g, ':is(#begin,#back,#rev,#next,#toreview).lq');
 const status = $('#veil-t');
 const local = {
   read() { try { return sessionStorage.getItem('np_code'); } catch { return null; } },
@@ -972,8 +972,9 @@ function enhancePreviewDocument(doc, url) {
   if (path === '/tami-questions/walkthrough.html' || path === '/tami-questions/') {
     const walkthrough = path.endsWith('/walkthrough.html');
     style.textContent += glassStyles + `
-      :is(#begin,#back,#rev,#next).lq[data-lq="sky"]{--f-body:var(--text);--ease:cubic-bezier(.22,1,.36,1);background:transparent}
-      @media(prefers-reduced-motion:reduce){:is(#begin,#back,#rev,#next).lq{transition:none}:is(#begin,#back,#rev,#next).lq:active{transform:none}}
+      :is(#begin,#back,#rev,#next,#toreview).lq[data-lq="sky"]{--f-body:var(--text);--ease:cubic-bezier(.22,1,.36,1);background:transparent}
+      #toreview.lq[data-lq="sky"][data-viewer-action]{width:max-content;max-width:100%;padding-inline:13px}
+      @media(prefers-reduced-motion:reduce){:is(#begin,#back,#rev,#next,#toreview).lq{transition:none}:is(#begin,#back,#rev,#next,#toreview).lq:active{transform:none}}
     `;
     if (walkthrough) {
       style.textContent += `
@@ -986,7 +987,7 @@ function enhancePreviewDocument(doc, url) {
         #nav .status:empty{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
       `;
     }
-    const controls = walkthrough ? '#begin, #nav #back, #nav #rev, #nav #next' : '#begin';
+    const controls = walkthrough ? '#begin, #toreview, #nav #back, #nav #rev, #nav #next' : '#begin';
     doc.querySelectorAll(controls).forEach(button => {
       if (!button.querySelector('.lq-t')) {
         const label = doc.createElement('span');
