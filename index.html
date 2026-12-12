@@ -1039,7 +1039,7 @@ function openSite(id, record = true) {
   };
   const target = new URL(item.url);
   if (target.origin === location.origin && target.pathname === '/tami-questions/walkthrough.html') {
-    target.searchParams.set('v', 'compact-glass-nav');
+    target.searchParams.set('v', 'change-details-v1');
   }
   frame.setAttribute('src', target.href);
   loadTimer = setTimeout(ready, 9000);
