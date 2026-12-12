@@ -1040,7 +1040,9 @@ function openSite(id, record = true) {
   };
   const target = new URL(item.url);
   if (target.origin === location.origin && target.pathname === '/tami-questions/walkthrough.html') {
-    target.searchParams.set('v', 'change-details-v1');
+    target.searchParams.set('v', 'design-feedback-v1');
+    const part = Number(new URLSearchParams(location.search).get('part'));
+    if (Number.isInteger(part) && part >= 1 && part <= 46) target.hash = 'q' + part;
   }
   frame.setAttribute('src', target.href);
   loadTimer = setTimeout(ready, 9000);
