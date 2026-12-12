@@ -794,7 +794,7 @@ const SALT = 'hmn5p367iluYWsWpygFJ4w==', ITER = 310000, MAN = '7NpAGSjs6/CVOionG
 const gate = $('#gate'), pick = $('#pick'), viewer = $('#view'), frame = $('#frame'), shell = $('#shell');
 const field = $('#code'), enter = $('#go'), note = $('#note'), lock = $('#lock');
 const home = $('#home'), title = $('#viewer-title');
-const glassStyles = $('#studio-glass-style').textContent.replace(/\.lq(?![\w-])/g, '#begin.lq');
+const glassStyles = $('#studio-glass-style').textContent.replace(/\.lq(?![\w-])/g, ':is(#begin,#back,#rev,#next).lq');
 const status = $('#veil-t');
 const local = {
   read() { try { return sessionStorage.getItem('np_code'); } catch { return null; } },
@@ -804,7 +804,8 @@ const local = {
 const esc = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const bytes = value => Uint8Array.from(atob(value), char => char.charCodeAt(0));
 const arr = '<svg width="15" height="10" viewBox="0 0 15 10" fill="none" aria-hidden="true"><path d="M1 5h12m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-let manifest, active, frameStart, request = 0, loadTimer = 0, returnScroll = 0, returnFocus;
+let manifest, active, request = 0, loadTimer = 0, returnScroll = 0, returnFocus;
+const frameGlass = [];
 const items = () => manifest.sites.concat([manifest.asks, manifest.more].filter(Boolean));
 const glass = el => SkyGlass(el);
 const chooserButton = item => `<button class="lq" data-lq="sky" type="button" data-preview="${esc(item.id)}"><span class="lq-t">${esc(item.cta || 'Open preview')} ${arr}</span></button>`;
@@ -969,27 +970,42 @@ function enhancePreviewDocument(doc, url) {
   style.textContent = css;
   doc.head.appendChild(style);
   if (path === '/tami-questions/walkthrough.html' || path === '/tami-questions/') {
-    const start = doc.getElementById('begin');
-    if (!start) return;
+    const walkthrough = path.endsWith('/walkthrough.html');
     style.textContent += glassStyles + `
-      #begin.lq[data-lq="sky"]{--f-body:var(--text);--ease:cubic-bezier(.22,1,.36,1);background:transparent}
-      @media(prefers-reduced-motion:reduce){#begin.lq{transition:none}#begin.lq:active{transform:none}}
+      :is(#begin,#back,#rev,#next).lq[data-lq="sky"]{--f-body:var(--text);--ease:cubic-bezier(.22,1,.36,1);background:transparent}
+      @media(prefers-reduced-motion:reduce){:is(#begin,#back,#rev,#next).lq{transition:none}:is(#begin,#back,#rev,#next).lq:active{transform:none}}
     `;
-    const label = doc.createElement('span');
-    label.className = 'lq-t';
-    label.textContent = start.textContent;
-    start.replaceChildren(label);
-    start.classList.add('lq');
-    start.dataset.lq = 'sky';
-    start.setAttribute('data-viewer-action', '');
-    frameStart = start;
-    glass(start);
+    if (walkthrough) {
+      style.textContent += `
+        #nav{padding-inline:clamp(12px,5vw,var(--pad))}
+        #nav .nav-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px clamp(6px,2vw,14px)}
+        #nav #back{grid-area:1/1;justify-self:start}
+        #nav #rev{grid-area:1/2}
+        #nav #next{grid-area:1/3}
+        #nav .status{grid-area:2/1/3/-1;min-width:0;text-align:left}
+        #nav .status:empty{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+      `;
+    }
+    const controls = walkthrough ? '#begin, #nav #back, #nav #rev, #nav #next' : '#begin';
+    doc.querySelectorAll(controls).forEach(button => {
+      if (!button.querySelector('.lq-t')) {
+        const label = doc.createElement('span');
+        label.className = 'lq-t';
+        label.textContent = button.textContent;
+        button.replaceChildren(label);
+      }
+      button.classList.add('lq');
+      button.dataset.lq = 'sky';
+      button.setAttribute('data-viewer-action', '');
+      frameGlass.push(button);
+      glass(button);
+    });
   }
 }
 
 function clearFrameGlass() {
-  frameStart?._disposeGlass?.();
-  frameStart = null;
+  for (const button of frameGlass) button._disposeGlass?.();
+  frameGlass.length = 0;
 }
 
 
@@ -1023,7 +1039,7 @@ function openSite(id, record = true) {
   };
   const target = new URL(item.url);
   if (target.origin === location.origin && target.pathname === '/tami-questions/walkthrough.html') {
-    target.searchParams.set('v', '9cd4291');
+    target.searchParams.set('v', 'compact-glass-nav');
   }
   frame.setAttribute('src', target.href);
   loadTimer = setTimeout(ready, 9000);
