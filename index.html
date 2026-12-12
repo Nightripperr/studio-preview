@@ -1019,7 +1019,11 @@ function openSite(id, record = true) {
       if (error.name !== 'SecurityError') console.error('Could not style this preview:', error);
     } finally { ready(); }
   };
-  frame.setAttribute('src', item.url);
+  const target = new URL(item.url);
+  if (target.origin === location.origin && target.pathname === '/tami-questions/walkthrough.html') {
+    target.searchParams.set('v', '9cd4291');
+  }
+  frame.setAttribute('src', target.href);
   loadTimer = setTimeout(ready, 9000);
   title.focus({preventScroll:true});
   return true;
