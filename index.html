@@ -439,7 +439,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   <main class="gate" id="gate">
     <h1>Private invitation</h1>
-    <p id="gate-help" class="gate-copy">Enter the lowercase word from your invitation.</p>
+    <p id="gate-help" class="gate-copy">Enter the passcode you were sent.</p>
     <form method="post" class="gate-f" id="form" autocomplete="off">
       <label id="link-row" hidden><input type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" id="review-link" aria-label="Full invitation link" aria-describedby="gate-help" placeholder="Paste full invitation link" maxlength="2048"></label>
       <input id="code" type="password" maxlength="90" autocomplete="off" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Passcode" placeholder="Passcode" required>
@@ -998,6 +998,7 @@ const idleTime = 30 * 60 * 1000;
    A non-exportable browser key and the passcode are both needed for re-entry. */
 const linkBox = $('#link-row'), linkInput = $('#review-link'), remember = $('#remember-review');
 const choice = $('#remember-row'), help = $('#gate-help');
+const passcodePrompt = help.textContent;
 const deviceStore = 'studio-preview-v1';
 const recordId = location.pathname.replace(/index\.html$/,'') + ':' + SALT;
 const deviceAAD = enc.encode('nr:invitation:v1:' + recordId);
@@ -1056,8 +1057,7 @@ function updateDoor() {
   linkBox.hidden=!needsLink;
   linkInput.disabled=!needsLink;
   choice.hidden=remembered||!storageUsable;
-  help.textContent=needsLink?'Open the full link in your invitation, or paste it below and enter your passcode.':
-    linked?'Enter the lowercase word from your invitation.':'Your invitation is saved in this browser. Enter your passcode.';
+  help.textContent=needsLink?'Enter your invitation link and passcode.':passcodePrompt;
   if(!needsLink)linkInput.value='';
 }
 const doorReady=(async()=>{
