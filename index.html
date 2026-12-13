@@ -1353,6 +1353,7 @@ function clearFrameGlass() {
 
 
 function releaseFrame() {
+  clearTimeout(loadTimer);
   clearFrameGlass();
   frame.onload=null;
   const replacement = document.createElement('iframe');
@@ -1425,11 +1426,30 @@ function openSite(id, record=true, opts={}) {
       if(Number.isInteger(n)&&n>=1&&n<=46) hash='#q'+n;
     }
     if (opts.notes) frame.dataset.notes='1';
-    frame.onload=async()=>{
-      if(request!==turn || frame.contentWindow.location.href==='about:blank')return;
+    // Some embedded browsers leave a local document at about:blank. Reuse the same
+    // authenticated bytes in that case, with no external URL or additional request.
+    let attached=false, inline=false;
+    const current=()=>request===turn && !attached;
+    const attach=async()=>{
+      if(!current())return;
       try{
         const child=frame.contentWindow, doc=frame.contentDocument;
+        if(!doc?.body?.children.length || doc.URL==='about:blank')return;
+        if(inline && !doc.URL.startsWith('about:srcdoc'))return;
+        attached=true;
+        clearTimeout(loadTimer);
         watchActivity(doc);linkInside(doc);
+        if(inline){
+          // A relative fragment in srcdoc would otherwise resolve against the outer invitation.
+          doc.addEventListener('click',event=>{
+            if(event.defaultPrevented || event.button!==0)return;
+            const anchor=event.target.closest('a[href^="#"]');
+            if(!anchor||anchor.hasAttribute('download'))return;
+            event.preventDefault();
+            const fragment=anchor.getAttribute('href');
+            if(child.location.hash!==fragment)child.location.hash=fragment;
+          });
+        }
         if (child.formsReady) await child.formsReady;
         if(request!==turn)return;
         enhancePreviewDocument(doc,new URL(item.url));
@@ -1437,6 +1457,24 @@ function openSite(id, record=true, opts={}) {
         viewer.classList.add('ready');
       }catch{fail();}
     };
+    frame.onload=attach;
+    loadTimer=setTimeout(async()=>{
+      if(!current())return;
+      try{
+        if(frame.contentDocument?.readyState==='complete')await attach();
+        if(!current())return;
+        const text=await html.text();
+        if(!current())return;
+        inline=true;
+        const seed=hash && /^#[a-z0-9_-]+$/i.test(hash) ? '<script>location.hash='+JSON.stringify(hash)+';<\/script>' : '';
+        frame.srcdoc=seed ? text.replace(/<head[^>]*>/i,tag=>tag+seed) : text;
+        loadTimer=setTimeout(async()=>{
+          if(!current())return;
+          await attach();
+          if(current())fail();
+        },12000);
+      }catch{fail();}
+    },6500);
     frame.src=blobURL+hash;
   })().catch(fail);
   return true;
